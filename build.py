@@ -17,6 +17,7 @@ GitHub Pages는 main 브랜치 루트(/)를 그대로 서빙하므로, 빌드 �
 
 from __future__ import annotations
 
+import hashlib
 import html
 import re
 from datetime import date, datetime
@@ -25,6 +26,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 POSTS_DIR = ROOT / "posts"
 PAGES_DIR = ROOT / "pages"
+
+def _asset_version(name: str) -> str:
+    path = ROOT / "assets" / name
+    try:
+        return hashlib.md5(path.read_bytes()).hexdigest()[:8]
+    except OSError:
+        return "1"
+
+
+CSS_V = _asset_version("style.css")
+JS_V = _asset_version("main.js")
 
 SITE = {
     "name": "머니등대",
@@ -303,7 +315,7 @@ def head(title, description, path, extra_head="", og_type="website", og_image=No
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/og-image.png">
 <link rel="alternate" type="application/rss+xml" title="{e(SITE['name'])} RSS" href="/feed.xml">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 {extra_head}"""
 
 
@@ -379,7 +391,7 @@ def footer():
     <p>이 블로그는 Google AdSense 광고를 게재할 수 있으며, 광고 수익으로 운영됩니다.</p>
   </div>
 </footer>
-<script src="/assets/main.js" defer></script>"""
+<script src="/assets/main.js?v={JS_V}" defer></script>"""
 
 
 def page(title, description, path, body, active="", extra_head="", og_type="website", body_class=""):
