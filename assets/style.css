@@ -491,7 +491,8 @@ strong { font-weight: 700; }
 
 /* 본문 타이포그래피 */
 .article-body { font-size: 17.5px; line-height: 1.9; color: var(--ink); }
-.article-body > * + * { margin-top: 1.15em; }
+.article-body > * + * { margin-top: 1.3em; }
+.article-body p + p { margin-top: 1.35em; }
 
 .article-body h2 {
   font-size: 25px;
@@ -769,6 +770,7 @@ strong { font-weight: 700; }
   .article-body h3 { font-size: 18px; }
   .table-wrap table { font-size: 14px; min-width: 420px; }
   .table-wrap th, .table-wrap td { padding: 10px 12px; }
+  .toc ol { max-height: 40vh; overflow-y: auto; }
   .author-box { flex-direction: column; gap: 10px; }
   .footer-grid { grid-template-columns: 1fr; gap: 26px; }
   .site-footer { margin-top: 60px; padding-top: 40px; }
