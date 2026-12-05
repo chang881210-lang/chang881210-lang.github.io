@@ -851,12 +851,28 @@ def build_fixed_page(key, page_html):
     {page_html}
   </div>
 </div>"""
+    extra = jsonld_script(
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": cfg["heading"],
+            "url": SITE["base"] + cfg["path"],
+            "description": cfg["description"],
+            "inLanguage": "ko-KR",
+            "isPartOf": {
+                "@type": "WebSite",
+                "name": SITE["name"],
+                "url": SITE["base"] + "/",
+            },
+        }
+    )
     return page(
         cfg["title"],
         cfg["description"],
         cfg["path"],
         body,
         active=cfg["active"],
+        extra_head=extra,
         body_class="page",
     )
 
