@@ -100,6 +100,7 @@ def inline_md(text: str) -> str:
         out,
     )
     out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
+    out = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", out)
     return out
 
 
