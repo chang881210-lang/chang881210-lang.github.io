@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>머니등대</title>
+    <link>https://chang881210-lang.github.io/</link>
+    <description>세금·부동산·생활금융을 공식 자료로 확인해 단계별로 정리하는 경제 정보 블로그입니다.</description>
+    <language>ko</language>
+    <atom:link href="https://chang881210-lang.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>종합소득세 경정청구, 5년 치 환급 총정리 (홈택스 신청·처리기간)</title>
+      <link>https://chang881210-lang.github.io/posts/jonghapsoedeukse-gyeongjeongcheonggu.html</link>
+      <guid isPermaLink="true">https://chang881210-lang.github.io/posts/jonghapsoedeukse-gyeongjeongcheonggu.html</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0900</pubDate>
+      <description>이미 낸 세금을 돌려받는 경정청구. 청구 가능한 5년 기한 계산부터 홈택스 신청 순서, 준비서류, 처리기간 2개월, 환급가산금 3.1%까지 2026년 12월 기준으로 정리했습니다.</description>
+    </item>
+  </channel>
+</rss>

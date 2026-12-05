@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="머니등대">
+  <rect width="48" height="48" rx="10" fill="#0f2b46"/>
+  <path d="M24 9l4.4 21h-8.8z" fill="#f7f4ec"/>
+  <rect x="19.6" y="10" width="8.8" height="3.2" rx="1.6" fill="#f2a33c"/>
+  <path d="M11 33h26v3.4H11z" fill="#f2a33c"/>
+  <path d="M9 19l7.5 4.4L9 27.8zM39 19l-7.5 4.4L39 27.8z" fill="#f2a33c" opacity=".85"/>
+  <rect x="21.4" y="14.6" width="5.2" height="4" rx="1" fill="#0f2b46" opacity=".25"/>
+</svg>

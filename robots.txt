@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chang881210-lang.github.io/sitemap.xml
