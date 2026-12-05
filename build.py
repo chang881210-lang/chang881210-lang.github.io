@@ -498,7 +498,11 @@ def build_index(posts):
     <div class="hero-art" aria-hidden="true">
       <svg viewBox="0 0 360 320" role="img">
         <defs>
-          <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id="beamL" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0" stop-color="#f2a33c" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#f2a33c" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="beamR" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stop-color="#f2a33c" stop-opacity=".55"/>
             <stop offset="1" stop-color="#f2a33c" stop-opacity="0"/>
           </linearGradient>
@@ -507,19 +511,23 @@ def build_index(posts):
             <stop offset="1" stop-color="#f7f8fa"/>
           </linearGradient>
         </defs>
-        <rect x="0" y="230" width="360" height="90" fill="url(#sea)"/>
-        <path d="M40 92 L250 40 L250 144 Z" fill="url(#beam)"/>
-        <path d="M320 92 L110 40 L110 144 Z" fill="url(#beam)"/>
-        <rect x="166" y="120" width="28" height="112" rx="3" fill="#0f2b46"/>
-        <rect x="158" y="104" width="44" height="18" rx="4" fill="#0f2b46"/>
-        <rect x="162" y="98" width="36" height="8" rx="3" fill="#f2a33c"/>
-        <rect x="172" y="130" width="16" height="10" rx="2" fill="#f7f4ec"/>
-        <rect x="172" y="152" width="16" height="10" rx="2" fill="#f7f4ec"/>
-        <rect x="172" y="174" width="16" height="10" rx="2" fill="#f7f4ec"/>
-        <rect x="150" y="230" width="60" height="10" rx="5" fill="#0f2b46"/>
-        <rect x="132" y="240" width="96" height="8" rx="4" fill="#c9d6e2"/>
-        <path d="M18 262c30-14 60 14 90 0s60 14 90 0 60 14 90 0 44 10 54 6" stroke="#b9cada" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M18 282c30-14 60 14 90 0s60 14 90 0 60 14 90 0 44 10 54 6" stroke="#cbd9e6" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="0" y="250" width="360" height="70" fill="url(#sea)"/>
+        <path d="M176 106 L0 66 L0 154 Z" fill="url(#beamL)"/>
+        <path d="M184 106 L360 66 L360 154 Z" fill="url(#beamR)"/>
+        <circle cx="180" cy="104" r="16" fill="#f2a33c" opacity=".18"/>
+        <path d="M156 250 L204 250 L188 128 L172 128 Z" fill="#0f2b46"/>
+        <path d="M180 128 L188 128 L204 250 L180 250 Z" fill="#1b3d5c"/>
+        <rect x="166" y="116" width="28" height="10" rx="2" fill="#f2a33c"/>
+        <rect x="171" y="100" width="18" height="16" rx="2" fill="#f7f4ec"/>
+        <rect x="176" y="102" width="8" height="12" rx="1" fill="#f2a33c"/>
+        <path d="M180 88 L167 100 L193 100 Z" fill="#0f2b46"/>
+        <rect x="176" y="140" width="8" height="9" rx="1.5" fill="#f7f4ec"/>
+        <rect x="176" y="164" width="8" height="9" rx="1.5" fill="#f7f4ec"/>
+        <rect x="176" y="188" width="8" height="9" rx="1.5" fill="#f7f4ec"/>
+        <rect x="152" y="250" width="56" height="9" rx="2" fill="#0f2b46"/>
+        <rect x="140" y="259" width="80" height="6" rx="3" fill="#c9d6e2"/>
+        <path d="M18 286c26-12 52 12 78 0s52 12 78 0 52 12 78 0 52 12 78 0" stroke="#b9cada" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M18 304c26-12 52 12 78 0s52 12 78 0 52 12 78 0 52 12 78 0" stroke="#cbd9e6" stroke-width="3" fill="none" stroke-linecap="round"/>
       </svg>
     </div>
   </div>
@@ -541,6 +549,15 @@ def build_index(posts):
       {cards}
     </div>
     <p class="empty-state" id="empty-state" hidden>이 카테고리의 글은 아직 준비 중입니다.</p>
+    <div class="next-topics">
+      <p class="next-title">다음에 정리할 주제</p>
+      <ul>
+        <li>2026년 귀속 연말정산 준비물 체크리스트</li>
+        <li>개인사업자 부가가치세 신고 일정과 장부 정리</li>
+        <li>청약 특별공급 유형별 조건 비교</li>
+        <li>전월세 계약 전 확인할 등기·세금 항목</li>
+      </ul>
+    </div>
   </div>
 </section>
 

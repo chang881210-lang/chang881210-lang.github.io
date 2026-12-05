@@ -361,6 +361,39 @@ strong { font-weight: 700; }
   color: var(--muted);
 }
 
+.next-topics {
+  margin-top: 34px;
+  padding: 22px 24px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.next-title {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.next-topics ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+.next-topics li { position: relative; padding-left: 14px; }
+.next-topics li::before {
+  content: "";
+  position: absolute; left: 0; top: .66em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--line-strong);
+}
+
 /* ----------------------------- 주제 카드 -------------------------------- */
 .topic-grid {
   display: grid;
