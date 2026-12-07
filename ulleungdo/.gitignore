@@ -1,0 +1,15 @@
+# OS / 편집기
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# 로컬 미리보기·임시 파일
+*.log
+__pycache__/
+*.pyc
+.serve/
+
+# 참고용 수집 사진(저작권) — 저장소에 올리지 않음
+images/reference/
