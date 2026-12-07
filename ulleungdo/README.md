@@ -82,4 +82,11 @@ python tools/check_site.py --strict   # 배포 전 (자리 표시자 사진이�
 4. 네이버 서치어드바이저·구글 서치 콘솔 소유확인 → `sitemap.xml` 제출 → 수집 요청
 5. 네이버 스마트플레이스 '홈페이지' 칸·인스타·카카오 채널에 같은 주소와 **NAP(상호·주소·전화)** 등록
 
-작업용 저장소: `chang881210-lang/ulleungdo-myeoneuri` (비공개) — `git clone` 후 이 폴더를 Claude Code로 열면 `CLAUDE.md` 를 먼저 읽습니다.
+작업 저장소: `chang881210-lang/chang881210-lang.github.io` 의 **`feat/ulleungdo-draft`** 브랜치, `ulleungdo/` 폴더입니다. 이 브랜치를 받아 `ulleungdo` 폴더를 Claude Code로 열면 `CLAUDE.md` 를 먼저 읽습니다. `main` 에는 아직 올라가지 않아 사이트가 공개되지 않았습니다.
+
+```bash
+git clone -b feat/ulleungdo-draft https://github.com/chang881210-lang/chang881210-lang.github.io.git
+cd chang881210-lang.github.io/ulleungdo
+```
+
+완성 후 `main` 에 병합하면 `https://chang881210-lang.github.io/ulleungdo/` 로 서비스됩니다.

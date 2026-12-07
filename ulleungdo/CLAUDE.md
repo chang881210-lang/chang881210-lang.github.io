@@ -6,7 +6,26 @@
 - 사이트 성격: 강릉 초당동 **울릉도며느리 본점**의 소개용 정적 홈페이지 (1페이지)
 - 현재 상태: **v2 시안 (2026-12-07)** — 외부 배포 전, 실제 사진 3장 교체 대기
 - 기술: **HTML/CSS/JS 단일 파일**, 빌드 없음, 외부 CDN·프레임워크·폰트 없음
+- 작업 저장소: `chang881210-lang/chang881210-lang.github.io` 의 **`feat/ulleungdo-draft`** 브랜치, `ulleungdo/` 폴더
+  (피클 GitHub 연결이 저장소 생성을 허용하지 않아, 배포 예정 저장소의 작업 브랜치를 씁니다. `main` 에는 아직 없습니다.)
 - 언어: 한국어 (`lang="ko"`), 모바일 우선
+
+---
+
+## 0. 저장소에서 받기 (다른 PC에서 시작할 때)
+
+```bash
+# 처음 한 번
+git clone -b feat/ulleungdo-draft https://github.com/chang881210-lang/chang881210-lang.github.io.git
+cd chang881210-lang.github.io/ulleungdo
+
+# 이미 블로그 저장소를 받아 둔 경우
+cd chang881210-lang.github.io
+git fetch origin && git checkout feat/ulleungdo-draft
+```
+
+이 폴더(`ulleungdo/`)를 Claude Code로 열면 이 문서를 먼저 읽습니다.
+**`main` 브랜치에는 아직 이 사이트가 없습니다.** 작업은 `feat/ulleungdo-draft` 에서만 하고, 완성 후 대표 확인을 거쳐 `main` 에 병합합니다(병합되면 `https://chang881210-lang.github.io/ulleungdo/` 로 공개).
 
 ---
 
@@ -173,10 +192,10 @@ tools/
 
 ## 9. 배포 체크리스트 (대표 확인 후)
 
-1. GitHub 저장소: `chang881210-lang/ulleungdo-myeoneuri` (비공개, 작업용) → 배포는 공개 저장소/Pages 필요
-2. 공개 주소 결정 → `python tools/set_site_url.py https://<주소>/`
+1. 작업 브랜치 `feat/ulleungdo-draft` → `main` 으로 병합하면 GitHub Pages가 `https://chang881210-lang.github.io/ulleungdo/` 로 서비스 (저장소 Settings → Pages 가 `main` 기준인지 확인)
+2. 주소를 바꿀 경우에만 `python tools/set_site_url.py https://<주소>/`
 3. `python tools/check_site.py --strict` 통과 (사진 교체 완료 상태)
-4. GitHub Pages 배포 (또는 Netlify)
+4. 병합 전 `main` 에 다른 블로그 변경이 없는지 `git fetch && git diff main..feat/ulleungdo-draft --stat` 로 확인, 루트 `sitemap.xml` 에 `https://chang881210-lang.github.io/ulleungdo/` 한 줄 추가
 5. 네이버 서치어드바이저: 소유확인 메타 입력 → `sitemap.xml` 제출 → 수집 요청
 6. 구글 서치 콘솔: 소유확인 → sitemap 제출 → URL 검사
 7. 네이버 스마트플레이스 '홈페이지' 칸, 인스타·카카오 채널에 같은 주소 등록 (**NAP 일치**: 상호·주소·전화)
