@@ -14,7 +14,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT.parent.parent / "downloads" / "ulleungdo-myeoneuri-2026-12-07"
+OUT = ROOT.parent.parent / "downloads" / f"ulleungdo-myeoneuri-{datetime.date.today().isoformat()}"
 URL = (ROOT / "index.html").as_uri()
 
 
