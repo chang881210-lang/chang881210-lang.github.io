@@ -4,7 +4,7 @@
 모바일에서 먼저 보이도록 만들었고, 전화·길찾기 버튼을 크게 두었습니다.
 
 - 최초 작성: 2026-12-07 (v1) → 같은 날 v2 보완
-- 상태: **미배포 · 실제 매장 사진 3장 교체 대기**
+- 상태: **2026-12-08 배포 완료** — https://chang881210-lang.github.io/ulleungdo/ (실제 매장 사진 4장, 인스타 링크·파비콘 반영)
 - 참고 기준: `scheduled-actions/🌐-울릉도며느리-홈페이지-제작/guide.md` (선경채의 비즈메이커 2026년 12월호 방식)
 
 ## 바로 보기
@@ -74,7 +74,7 @@ python tools/check_site.py            # 태그·JSON-LD·메뉴 12종·FAQ 7문�
 python tools/check_site.py --strict   # 배포 전 (자리 표시자 사진이면 오류)
 ```
 
-## 배포 (아직 안 함)
+## 배포 (완료 — 2026-12-08, GitHub Pages main 브랜치)
 
 1. 공개 주소 결정 → `python tools/set_site_url.py https://<주소>/`
 2. `python tools/check_site.py --strict` 통과
@@ -82,10 +82,10 @@ python tools/check_site.py --strict   # 배포 전 (자리 표시자 사진이�
 4. 네이버 서치어드바이저·구글 서치 콘솔 소유확인 → `sitemap.xml` 제출 → 수집 요청
 5. 네이버 스마트플레이스 '홈페이지' 칸·인스타·카카오 채널에 같은 주소와 **NAP(상호·주소·전화)** 등록
 
-작업 저장소: `chang881210-lang/chang881210-lang.github.io` 의 **`feat/ulleungdo-draft`** 브랜치, `ulleungdo/` 폴더입니다. 이 브랜치를 받아 `ulleungdo` 폴더를 Claude Code로 열면 `CLAUDE.md` 를 먼저 읽습니다. `main` 에는 아직 올라가지 않아 사이트가 공개되지 않았습니다.
+작업 저장소: `chang881210-lang/chang881210-lang.github.io` 의 `ulleungdo/` 폴더입니다(2026-12-08 `main` 에 머지·배포됨). 폴더를 Claude Code로 열면 `CLAUDE.md` 를 먼저 읽습니다.
 
 ```bash
-git clone -b feat/ulleungdo-draft https://github.com/chang881210-lang/chang881210-lang.github.io.git
+git clone https://github.com/chang881210-lang/chang881210-lang.github.io.git
 cd chang881210-lang.github.io/ulleungdo
 ```
 
