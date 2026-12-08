@@ -963,7 +963,9 @@ def main():
     (ROOT / "feed.xml").write_text(build_feed(posts), encoding="utf-8")
     (ROOT / "404.html").write_text(build_404(), encoding="utf-8")
     (ROOT / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE["base"],
+        "User-agent: *\nAllow: /\n\n"
+        "Sitemap: %s/sitemap.xml\n"
+        "Sitemap: %s/ulleungdo/sitemap.xml\n" % (SITE["base"], SITE["base"]),
         encoding="utf-8",
     )
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
