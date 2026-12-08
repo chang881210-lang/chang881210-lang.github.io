@@ -18,7 +18,7 @@
 <!-- ══════════════════════════════════════════════════════════════
      울릉도며느리 본점 — 정적 홈페이지 (v2, 2026-12-07)
      · 작업 안내: README.md / CLAUDE.md
-     · 사진 교체: images/README.md (photo1~3.jpg 덮어쓰기)
+     · 사진 교체: images/README.md (photo1~3.jpg, 히어로는 hero.jpg)
      · 배포 주소를 바꿀 때: python tools/set_site_url.py <새 주소>
      ══════════════════════════════════════════════════════════════ -->
 
@@ -35,7 +35,7 @@
 <meta property="og:image" content="https://chang881210-lang.github.io/ulleungdo/images/photo2.jpg">
 <meta property="og:image:width" content="1400">
 <meta property="og:image:height" content="1050">
-<meta property="og:image:alt" content="울릉도며느리 본점 대표 메뉴 따개비죽과 멍게비빔밥">
+<meta property="og:image:alt" content="울릉도며느리 본점 대표 메뉴 따개비장칼국수, 따개비칼국수, 따개비죽, 멍게비빔밥">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="울릉도며느리 본점">
 <meta name="twitter:card" content="summary_large_image">
@@ -43,7 +43,7 @@
 <meta name="twitter:description" content="자연산 따개비를 직접 손질해 끓인 따개비칼국수·따개비죽. 매일 09:00~19:30.">
 <meta name="twitter:image" content="https://chang881210-lang.github.io/ulleungdo/images/photo2.jpg">
 
-<link rel="preload" as="image" href="images/photo2.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero.jpg" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4f49'/%3E%3Cpath d='M16 30h32a16 16 0 0 1-32 0z' fill='%23f7f1e6'/%3E%3Crect x='14' y='24' width='36' height='4' rx='2' fill='%23f7f1e6'/%3E%3C/svg%3E">
 
 <style>
@@ -746,8 +746,8 @@
 
         <!-- 사진 슬롯 ②: 대표 메뉴 (교체 방법 images/README.md) -->
         <figure class="hero-photo" data-photo-slot="menu">
-          <img src="images/photo2.jpg" alt="울릉도며느리 본점 대표 메뉴 따개비죽과 멍게비빔밥" width="1400" height="1050" fetchpriority="high" decoding="async">
-          <figcaption>따개비죽 · 멍게비빔밥 · 참나물새우전</figcaption>
+          <img src="images/hero.jpg" alt="울릉도며느리 본점 한 상. 따개비장칼국수, 따개비죽, 멍게비빔밥, 참나물새우전, 쑥갓무침" width="1400" height="1050" fetchpriority="high" decoding="async">
+          <figcaption>따개비장칼국수 · 따개비죽 · 멍게비빔밥 · 참나물새우전</figcaption>
         </figure>
       </div>
     </div>
@@ -961,23 +961,23 @@
         <div>
           <p class="kicker">Gallery</p>
           <h2 id="photo-h">매장 사진</h2>
-          <p class="desc">외관·대표 메뉴·내부 사진입니다. (지금은 교체용 자리 표시자이며, 실제 매장 사진으로 바뀝니다.)</p>
+          <p class="desc">외관·대표 메뉴·내부 사진입니다.</p>
         </div>
       </div>
       <div class="gallery">
         <!-- 사진 슬롯 ①: 외관 -->
         <figure data-photo-slot="exterior">
-          <img src="images/photo1.jpg" alt="울릉도며느리 본점 외관" width="1400" height="1050" loading="lazy" decoding="async">
+          <img src="images/photo1.jpg" alt="아치형 유리창과 나무 간판이 있는 울릉도며느리 본점 외관" width="1200" height="900" loading="lazy" decoding="async">
           <figcaption>초당원길 19, 이화해변아파트 상가동 1층</figcaption>
         </figure>
-        <!-- 사진 슬롯 ②: 대표 메뉴 (히어로와 같은 파일) -->
+        <!-- 사진 슬롯 ②: 대표 메뉴 (히어로는 images/hero.jpg 를 따로 씀) -->
         <figure data-photo-slot="menu">
-          <img src="images/photo2.jpg" alt="따개비죽과 멍게비빔밥, 참나물새우전" width="1400" height="1050" loading="lazy" decoding="async">
-          <figcaption>따개비죽 · 멍게비빔밥 · 참나물새우전</figcaption>
+          <img src="images/photo2.jpg" alt="따개비장칼국수, 따개비칼국수, 따개비죽, 멍게비빔밥 네 그릇" width="1400" height="1050" loading="lazy" decoding="async">
+          <figcaption>따개비장칼국수 · 따개비칼국수 · 따개비죽 · 멍게비빔밥</figcaption>
         </figure>
         <!-- 사진 슬롯 ③: 내부 -->
         <figure data-photo-slot="interior">
-          <img src="images/photo3.jpg" alt="매장 내부" width="1400" height="1050" loading="lazy" decoding="async">
+          <img src="images/photo3.jpg" alt="큰 창을 따라 나무 테이블과 의자가 놓인 울릉도며느리 본점 매장 내부" width="1200" height="900" loading="lazy" decoding="async">
           <figcaption>22석 규모, 바 테이블과 유아 의자</figcaption>
         </figure>
       </div>
@@ -1060,11 +1060,11 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
               네이버 지도로 길찾기
             </a>
-            <a href="https://map.kakao.com/link/search/%EC%9A%B8%EB%A6%89%EB%8F%84%EB%A9%8C%EB%8A%90%EB%A6%AC%20%EB%B3%B8%EC%A0%90" target="_blank" rel="noopener">
+            <a href="https://map.kakao.com/link/search/%EC%9A%B8%EB%A6%89%EB%8F%84%EB%A9%B0%EB%8A%90%EB%A6%AC" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4.4 0-8 3-8 6.7 0 2.4 1.6 4.5 4 5.7l-.8 2.9 3.2-2.1c.5.1 1 .1 1.6.1 4.4 0 8-3 8-6.6S16.4 3 12 3z"/></svg>
               카카오맵에서 보기
             </a>
-            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%9A%B8%EB%A6%89%EB%8F%84%EB%A9%8C%EB%8A%90%EB%A6%AC%20%EB%B3%B8%EC%A0%90&amp;destination_place_id=ChIJwaJIPwDnYTURzRT5AuDzAMs" target="_blank" rel="noopener">
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%9A%B8%EB%A6%89%EB%8F%84%EB%A9%B0%EB%8A%90%EB%A6%AC%20%EB%B3%B8%EC%A0%90&amp;destination_place_id=ChIJwaJIPwDnYTURzRT5AuDzAMs" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3z"/><path d="M9 7v13M15 4v13"/></svg>
               구글 지도 길찾기
             </a>
