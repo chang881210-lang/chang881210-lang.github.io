@@ -113,6 +113,11 @@ a { color: var(--accent); }
   color: var(--text);
   transition: transform .08s ease, background .15s ease, border-color .15s ease;
   white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
 }
 .btn:hover { border-color: var(--accent); }
 .btn:active { transform: translateY(1px); }

@@ -204,14 +204,14 @@ function splitRow(line) {
   return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
 }
 
-function md(src) {
+function md(src, preEscaped) {
   if (!src) return '';
   const blocks = [];
   let text = String(src).replace(/\r\n?/g, '\n').replace(/```([^\n`]*)\n?([\s\S]*?)```/g, (m, lang, code) => {
     blocks.push({ lang: lang.trim(), code });
     return '\u0000' + (blocks.length - 1) + '\u0000';
   });
-  text = esc(text);
+  if (!preEscaped) text = esc(text);
 
   const lines = text.split('\n');
   const isTableSep = l => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(l);
@@ -235,10 +235,10 @@ function md(src) {
 
     if (/^\s*([-*_])\s*\1\s*\1[\s\-*_]*$/.test(line)) { html += '<hr>'; i++; continue; }
 
-    if (/^\s*>/.test(line)) {
+    if (/^\s*(?:&gt;|>)/.test(line)) {
       const buf = [];
-      while (i < lines.length && /^\s*>/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, ''));
-      html += '<blockquote>' + md(buf.join('\n')) + '</blockquote>';
+      while (i < lines.length && /^\s*(?:&gt;|>)/.test(lines[i])) buf.push(lines[i++].replace(/^\s*(?:&gt;|>)\s?/, ''));
+      html += '<blockquote>' + md(buf.join('\n'), true) + '</blockquote>';
       continue;
     }
 
@@ -268,7 +268,7 @@ function md(src) {
 
     const buf = [];
     while (i < lines.length && !/^\s*$/.test(lines[i]) && !/^#{1,6}\s/.test(lines[i]) &&
-      !/^\s*[-*+]\s+/.test(lines[i]) && !/^\s*\d+[.)]\s+/.test(lines[i]) && !/^\s*>/.test(lines[i]) &&
+      !/^\s*[-*+]\s+/.test(lines[i]) && !/^\s*\d+[.)]\s+/.test(lines[i]) && !/^\s*(?:&gt;|>)/.test(lines[i]) &&
       !/^\u0000\d+\u0000$/.test(lines[i])) {
       buf.push(lines[i++]);
     }
@@ -613,6 +613,7 @@ function statusMeta(resp) {
   if (resp.status === 'pending') return '생각 중';
   if (resp.status === 'error') return '오류';
   if (resp.status === 'nokey') return '키 필요';
+  if (resp.status === 'bridge') return '답변 대기';
   if (resp.kind === 'bridge') return '붙여넣음';
   const bits = [];
   if (resp.ms) bits.push(fmtMs(resp.ms));
