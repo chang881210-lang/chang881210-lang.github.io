@@ -760,6 +760,12 @@ function renderCard(turn, resp) {
   review.addEventListener('click', () => startReview(turn, resp));
   foot.appendChild(review);
 
+  const extend = el('button', 'btn small ghost', '이어쓰기');
+  extend.type = 'button';
+  extend.title = '이 답변을 인용해 같은 AI에게 이어서 더 써 달라고 요청합니다.';
+  extend.addEventListener('click', () => startExtend(turn, resp));
+  foot.appendChild(extend);
+
   if (resp.kind === 'bridge') {
     const edit = el('button', 'btn small ghost', '수정');
     edit.type = 'button';
@@ -1175,6 +1181,20 @@ function startReview(turn, resp) {
   scrollToBottom(true);
 }
 
+function startExtend(turn, resp) {
+  pendingQuote = {
+    memberName: resp.name || 'AI',
+    text: (resp.text || '').slice(0, 6000),
+    excludeId: null
+  };
+  const input = $('#promptInput');
+  input.value = '위 답변을 이어서 더 구체적이고 바로 쓸 수 있는 내용으로 보완해 줘.';
+  autoGrow();
+  renderQuoteChip();
+  input.focus();
+  scrollToBottom(true);
+}
+
 function renderQuoteChip() {
   const chip = $('#quoteChip');
   if (!pendingQuote) { chip.classList.add('hidden'); chip.textContent = ''; return; }
@@ -1184,7 +1204,7 @@ function renderQuoteChip() {
   const label = el('span');
   label.innerHTML = '<b>' + esc(pendingQuote.memberName) + '</b> 답변 인용';
   const text = el('span', 'qc-text', pendingQuote.text.replace(/\s+/g, ' ').slice(0, 160));
-  const targets = el('span', 'muted small', '→ 다른 AI에게');
+  const targets = el('span', 'muted small', pendingQuote.excludeId ? '→ 다른 AI에게' : '→ 모든 AI에게');
   const close = el('button', 'icon-btn', '✕');
   close.type = 'button';
   close.style.width = '24px';
