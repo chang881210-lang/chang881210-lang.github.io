@@ -8,7 +8,7 @@
 <title>AI 라운지 — 멀티 AI 채팅방</title>
 <meta name="description" content="ChatGPT, Claude, Vooy, Muse, Pickle, Cue에 한 번에 질문하고 답변을 나란히 비교하는 멀티 AI 채팅방. API 키는 이 브라우저에만 저장됩니다." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c8cff'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=20261213a" />
 <script>
   window.__errors = [];
   addEventListener('error', function (e) { (window.__errors).push(String(e.message || e.error)); });
@@ -26,11 +26,12 @@
     </div>
   </div>
 
+  <div class="room-picker">
+    <select id="roomSelect" aria-label="대화방 선택"></select>
+    <button id="btnNewRoom" class="icon-btn" title="새 대화방" aria-label="새 대화방">＋</button>
+  </div>
+
   <div class="header-actions">
-    <div class="room-picker">
-      <select id="roomSelect" aria-label="대화방 선택"></select>
-      <button id="btnNewRoom" class="icon-btn" title="새 대화방" aria-label="새 대화방">＋</button>
-    </div>
     <button id="btnSystem" class="btn ghost" title="공통 시스템 프롬프트">방 설정</button>
     <button id="btnMembers" class="btn ghost" title="참여 AI 관리">참여 AI</button>
     <button id="btnKeys" class="btn" title="API 키 설정">API 키</button>
@@ -214,6 +215,6 @@
 
 <div id="toast" class="toast hidden" role="status"></div>
 
-<script src="app.js"></script>
+<script src="app.js?v=20261213a"></script>
 </body>
 </html>
