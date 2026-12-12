@@ -723,6 +723,7 @@ html[data-theme="light"] .btn.primary { color: #fff; }
 @media (max-width: 720px) {
   body { height: auto; min-height: 100dvh; overflow: auto; }
   .conversation { overflow: visible; padding-bottom: 170px; }
+  .composer { background: var(--bg); }
   .turn-head { flex-wrap: wrap; }
 
   .card-tabs {
