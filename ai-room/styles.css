@@ -696,7 +696,7 @@ html[data-theme="light"] .btn.primary { color: #fff; }
 /* ── responsive ── */
 @media (max-width: 860px) {
   .app-header { padding: 8px 12px; gap: 8px; row-gap: 6px; }
-  .brand-text { display: none; }
+  .brand-text p { display: none; }
   .header-actions { width: 100%; gap: 4px; justify-content: space-between; }
   .header-actions .btn { padding: 6px 9px; font-size: 12px; }
   .room-picker select { max-width: 138px; }
