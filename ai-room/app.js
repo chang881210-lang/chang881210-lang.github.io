@@ -437,12 +437,14 @@ function renderConversation() {
   const room = activeRoom();
   if (!room.turns.length) {
     conv.appendChild(renderEmpty());
+    conv.scrollTop = 0;
     return;
   }
   room.turns.forEach(turn => {
     conv.appendChild(renderTurn(turn));
     applyTabs(turn.id);
   });
+  conv.scrollTop = conv.scrollHeight;
 }
 
 function renderEmpty() {
