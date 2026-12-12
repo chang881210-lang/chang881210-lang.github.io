@@ -1779,7 +1779,6 @@ function init() {
   bindEvents();
   renderAll();
   autoGrow();
-  scrollToBottom(false);
   window.__aiLoungeReady = true;
 }
 
