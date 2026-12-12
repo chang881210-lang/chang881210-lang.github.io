@@ -719,8 +719,10 @@ html[data-theme="light"] .btn.primary { color: #fff; }
   }
 }
 
-/* 좁은 화면: 카드를 탭으로 한 장씩 */
+/* 좁은 화면: 카드를 탭으로 한 장씩, 페이지 전체가 스크롤(키보드 대응) */
 @media (max-width: 720px) {
+  body { height: auto; min-height: 100dvh; overflow: auto; }
+  .conversation { overflow: visible; }
   .turn-head { flex-wrap: wrap; }
 
   .card-tabs {

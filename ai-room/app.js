@@ -1248,10 +1248,20 @@ function autoGrow() {
 
 function scrollToBottom(smooth) {
   const conv = $('#conversation');
-  try {
-    conv.scrollTo({ top: conv.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
-  } catch (e) {
-    conv.scrollTop = conv.scrollHeight;
+  const innerScrolls = conv.scrollHeight > conv.clientHeight + 8;
+  const behavior = smooth ? 'smooth' : 'auto';
+  if (innerScrolls) {
+    try {
+      conv.scrollTo({ top: conv.scrollHeight, behavior });
+    } catch (e) {
+      conv.scrollTop = conv.scrollHeight;
+    }
+  } else {
+    try {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior });
+    } catch (e) {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+    }
   }
 }
 
