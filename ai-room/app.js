@@ -857,7 +857,7 @@ async function postJson(url, init) {
     res = await fetch(url, init);
   } catch (err) {
     if (err && err.name === 'AbortError') throw err;
-    throw new Error('네트워크 오류로 요청이 실패했습니다. 인터넷 연결, 브라우저 확장 프로그램(광고 차단 등), 또는 제공사의 브라우저 직접 호출(CORS) 허용 여부를 확인해 주세요.');
+    throw new Error('네트워크 오류로 요청이 실패했습니다. 인터넷 연결과 광고 차단 확장 프로그램을 확인해 주세요. 계속되면 제공사가 브라우저 직접 호출을 막는 경우이니, OpenRouter 멤버(같은 모델)로 시도해 보세요.');
   }
   const raw = await res.text();
   let data = null;
@@ -879,7 +879,7 @@ function friendlyError(err) {
     if (err.status === 401 || err.status === 403) hint = ' · API 키와 권한을 확인해 주세요.';
     else if (err.status === 404) hint = ' · 모델명이 제공사에 있는지 확인해 주세요.';
     else if (err.status === 429) hint = ' · 요청 한도를 초과했습니다. 잠시 뒤 다시 시도하거나 결제/크레딧을 확인하세요.';
-    else if (err.status === 400) hint = ' · 요청 형식이 맞지 않습니다. 모델명과 함께 표시된 메시지를 확인하세요.';
+    else if (err.status === 400) hint = ' · 모델명과 API 키를 확인해 주세요.';
     else if (err.status >= 500) hint = ' · 제공사 서버 오류입니다. 잠시 뒤 다시 시도하세요.';
     return base + hint;
   }
