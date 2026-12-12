@@ -51,6 +51,8 @@ html[data-theme="light"] {
 
 html, body { height: 100%; }
 
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+
 body {
   margin: 0;
   font-family: var(--font);
@@ -63,8 +65,9 @@ body {
   -webkit-font-smoothing: antialiased;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   line-height: 1.55;
 }
 
@@ -509,7 +512,7 @@ html[data-theme="light"] .btn.primary { color: #fff; }
 .demo-badge { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); }
 .demo .cards { margin-top: 8px; }
 .demo .card { opacity: .92; }
-.demo .card-body { max-height: 190px; }
+.demo .card-body { max-height: none; }
 
 /* composer */
 .composer {
@@ -705,7 +708,6 @@ html[data-theme="light"] .btn.primary { color: #fff; }
 
   .prompt-bubble { max-width: 100%; }
 
-  .demo .card-body { max-height: 150px; }
   .hero { padding-top: 10px; }
   .steps { grid-template-columns: 1fr; }
   .modal { padding: 0; align-items: flex-end; }
