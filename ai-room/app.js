@@ -1514,6 +1514,7 @@ function newRoom() {
     const room = { id: uid(), title: name, systemPrompt: activeRoom().systemPrompt || '', includeHistory: true, turns: [] };
     state.rooms.push(room);
     state.activeRoomId = room.id;
+    clearComposer();
     save();
     renderAll();
     $('#promptInput').focus();
@@ -1598,6 +1599,7 @@ function importJson() {
         state.keys = { ...defaultState().keys, ...(parsed.keys || {}) };
         state.theme = state.theme === 'light' ? 'light' : 'dark';
         if (!state.rooms.some(r => r.id === state.activeRoomId)) state.activeRoomId = state.rooms[0].id;
+        clearComposer();
         save();
         applyTheme();
         renderAll();
@@ -1611,10 +1613,18 @@ function importJson() {
   input.click();
 }
 
+function clearComposer() {
+  pendingQuote = null;
+  renderQuoteChip();
+  const input = $('#promptInput');
+  if (input) { input.value = ''; autoGrow(); }
+}
+
 function resetAll() {
   if (!confirm('모든 대화방, 멤버, API 키를 이 브라우저에서 지웁니다. 계속할까요?')) return;
   state = defaultState();
   try { localStorage.removeItem(LS_KEY); } catch (e) { /* ignore */ }
+  clearComposer();
   save();
   applyTheme();
   renderAll();
